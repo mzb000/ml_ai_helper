@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI/ML Tutor Pro • Ultimate Learning Companion</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/github-dark.min.css">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body class="dark-theme">
+    <div class="app-container">
+        <!-- Professional Glass Sidebar -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <div class="logo">
+                    <div class="logo-icon"><i class="fas fa-brain"></i></div>
+                    <span>AI/ML Specialist <small>ULTRON</small></span>
+                </div>
+                <button id="new-chat-btn">
+                    <i class="fas fa-plus-circle"></i> New Session
+                </button>
+            </div>
+
+            <div class="history-list" id="chat-history-list">
+                <div class="history-label">Chronicle</div>
+                <!-- History items -->
+                <div class="history-item active">
+                    <i class="fas fa-terminal"></i>
+                    <span>Active Stream</span>
+                </div>
+            </div>
+
+            <div class="sidebar-footer">
+                <div class="user-info">
+                    <div class="avatar"><i class="fas fa-user-shield"></i></div>
+                    <span>Pro Member</span>
+                </div>
+                <button id="clear-config-btn" title="Full Reset"><i class="fas fa-power-off"></i></button>
+            </div>
+        </aside>
+
+        <!-- Main Arena -->
+        <main class="chat-main">
+            <header class="chat-header">
+                <div class="status-badge">
+                    <span class="status-dot"></span>
+                    <span class="status-text">LLAMA-3.3 70B • QUANTUM ENGINE</span>
+                </div>
+                <div class="header-actions">
+                    <button id="theme-toggle" class="glass-btn"><i class="fas fa-fingerprint"></i></button>
+                </div>
+            </header>
+
+            <div id="chat-container" class="chat-container">
+                <!-- Welcome Experience -->
+                <div id="welcome-screen" class="welcome-hero">
+                    <div class="hero-icon"><i class="fas fa-atom"></i></div>
+                    <h1>Ultimate AI/ML Tutor</h1>
+                    <p>Experience zero-latency intelligence. Specialized in advanced deep learning, statistics, and
+                        neural architecture.</p>
+
+                    <div class="quick-starts">
+                        <div class="quick-chip" onclick="quickAsk('Conceptualize GANs in 2 minutes')">Explain GANs</div>
+                        <div class="quick-chip" onclick="quickAsk('Advanced PyTorch template for CNN')">CNN Template
+                        </div>
+                        <div class="quick-chip" onclick="quickAsk('Linear Algebra role in ML')">ML Mathematics</div>
+                    </div>
+                </div>
+                <!-- Interactive Messages -->
+            </div>
+
+            <!-- Floating Input Station -->
+            <div class="input-station">
+                <div class="typing-indicator" id="typing-indicator">
+                    <div class="typing-dot"></div>
+                    <div class="typing-dot"></div>
+                    <div class="typing-dot"></div>
+                </div>
+                <div class="input-row">
+                    <textarea id="user-input" placeholder="Initiate inquiry..." rows="1"></textarea>
+                    <button id="send-btn">
+                        <i class="fas fa-arrow-up"></i>
+                    </button>
+                </div>
+                <div class="input-meta">
+                    <span>Groq Ultra Speed ⚡</span>
+                    <span>128K context • Pro Grade</span>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Orchestration Scripts -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/marked/5.1.0/marked.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/highlight.min.js"></script>
+    <script src="{{ url_for('static', filename='js/chat.js') }}"></script>
+</body>
+
+</html>
