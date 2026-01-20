@@ -84,20 +84,15 @@ def chat():
         
     data = request.json
     user_message = data.get('message', '').strip()
-    session_id = session.get('session_id')
-    
-    if not session_id:
-        import uuid
-        session_id = str(uuid.uuid4())
-        session['session_id'] = session_id
+    session_id = session['session_id']
         
     # ChatGPT-Style Greeting Interceptor (Zero Lag)
     greetings = ['hey', 'hi', 'hello', 'salaam', 'kasa ho', 'kasa ho?', 'how are you', 'how are you?']
     if user_message.lower() in greetings:
         def generate_greeting():
-            greeting_text = "Main bilkul theek hoon! Boht shukriya puchne ke liye. Aap sunayein, aaj main aapki kis tarah se madad kar sakta hoon? Koi coding, science, ya general logic ka masla ho, main hazir hoon!"
+            greeting_text = "I'm doing great! Thank you for asking. How can I help you today? Whether it's coding, science, or general logic, I'm here to assist!"
             if user_message.lower() in ['hi', 'hey', 'hello']:
-                greeting_text = "Hey! Main aapki kya madad kar sakta hoon? Koi technical masla hai ya koi general sawal?"
+                greeting_text = "Hey! How can I help you today? Do you have a technical question or something general on your mind?"
             
             # Save to history
             hist = load_history(session_id)
@@ -130,24 +125,23 @@ def chat():
         })
     
     # Reload history from disk just in case
-    messages_history = load_history(session['session_id'])
+    messages_history = load_history(session_id)
     
     # Add user message
     messages_history.append({
         'role': 'user',
         'content': user_message
     })
-    save_history(session['session_id'], messages_history)
+    save_history(session_id, messages_history)
     
-    # Capture session ID and initial history outside the generator 
+    # Capture initial history outside the generator 
     # to avoid "Working outside of request context" error.
-    active_session_id = session.get('session_id')
     temp_history = messages_history.copy()
     
     def generate():
         """Generator function for streaming responses from Groq (Super Fast)."""
         current_model = os.getenv('GROQ_MODEL', 'llama-3.1-8b-instant')
-        print(f"DEBUG: Starting stream with Groq model: {current_model} for session: {active_session_id}")
+        print(f"DEBUG: Starting stream with Groq model: {current_model} for session: {session_id}")
         try:
             stream = client.chat.completions.create(
                 model=current_model,
@@ -164,9 +158,9 @@ def chat():
                     yield f"data: {json.dumps({'content': content})}\n\n"
             
             # Optimized assistant response capture
-            final_history = load_history(active_session_id)
+            final_history = load_history(session_id)
             final_history.append({'role': 'assistant', 'content': full_response})
-            save_history(active_session_id, final_history)
+            save_history(session_id, final_history)
             
             yield f"data: {json.dumps({'done': True})}\n\n"
             

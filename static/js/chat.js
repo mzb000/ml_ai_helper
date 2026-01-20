@@ -159,7 +159,7 @@ document.addEventListener('DOMContentLoaded', () => {
                                 // Auto-scroll with damping
                                 scrollToBottom();
                             } else if (data.done) {
-                                // Final highlighting pass
+                                // Final highlighting pass and forced scroll
                                 assistantBody.querySelectorAll('pre code').forEach((block) => {
                                     hljs.highlightElement(block);
                                 });
